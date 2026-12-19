@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/",
+  base: "/old-portfolio/",
   server: {
     watch: {
       usePolling: true,
