@@ -21,6 +21,17 @@ enterNoise.volume = 0.2;
 let selectedIndex = 0;
 let animationsReady = false;
 
+// The menu's last item leaves for the current portfolio. The short
+// delay lets the enter sound play before the page changes.
+const NEW_PORTFOLIO_URL = "https://eroc.dev/";
+
+function goToNewPortfolio() {
+  enterNoise.play();
+  setTimeout(() => {
+    window.location.href = NEW_PORTFOLIO_URL;
+  }, 200);
+}
+
 // PROJECT ROW NAVIGATION
 const projectRows = document.querySelectorAll(".project-row");
 let projectIndex = 0;
@@ -238,6 +249,8 @@ document.addEventListener("keydown", (e) => {
         } else if (selectedIndex === 2) {
           enterNoise.play();
           transitionToSkills();
+        } else if (selectedIndex === 3) {
+          goToNewPortfolio();
         }
       }
     }
@@ -277,6 +290,8 @@ menuItems.forEach((item, index) => {
     } else if (index === 2) {
       enterNoise.play();
       transitionToSkills();
+    } else if (index === 3) {
+      goToNewPortfolio();
     }
   });
 });
