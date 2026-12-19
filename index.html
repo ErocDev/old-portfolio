@@ -25,6 +25,29 @@
         </div>
       <p id="press-start">PRESS ANY KEY</p>
       </div>
+      <!-- Shown after the start screen: says this site is the old one,
+           and offers the way to the current portfolio. -->
+      <div id="archive-notice" role="dialog" aria-modal="true" aria-labelledby="notice-title" aria-describedby="notice-msg" hidden>
+        <div class="notice-panel">
+          <span class="notice-label">NOTICE</span>
+          <h2 id="notice-title" class="notice-title">OLD PORTFOLIO</h2>
+          <p id="notice-msg" class="notice-msg">
+            This is my previous portfolio, kept here as an archive. It's a
+            Persona 4 Golden inspired site built with Vite and GSAP, and it's
+            all driven by the keyboard. My newer work is on my current
+            portfolio.
+          </p>
+          <div class="notice-actions">
+            <a class="notice-btn" href="https://eroc.dev/">GO TO NEW PORTFOLIO</a>
+            <button class="notice-btn" type="button">CONTINUE TO OLD SITE</button>
+          </div>
+          <div class="notice-controls">
+            <span><span class="key-wide">W</span> / <span class="key-wide">S</span> NAVIGATE</span>
+            <span><span class="key-wide">ENTER</span> SELECT</span>
+            <span><span class="key-wide">ESC</span> CONTINUE</span>
+          </div>
+        </div>
+      </div>
       <div id="too-small">
         <div class="ts-banner ts-banner-top">
           <span>DISPLAY TOO SMALL &nbsp;★&nbsp; DISPLAY TOO SMALL &nbsp;★&nbsp; DISPLAY TOO SMALL &nbsp;★&nbsp; DISPLAY TOO SMALL &nbsp;★&nbsp;</span>

@@ -266,6 +266,118 @@ body {
 .ts-banner-bottom span {
   animation: marqueeReverse 18s linear infinite;
 }
+
+/* ─── ARCHIVE NOTICE ────────────────────────────────────────── */
+
+/* Above the start screen (100), below the too-small screen (200). */
+#archive-notice {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 26, 46, 0.55);
+}
+
+#archive-notice[hidden] {
+  display: none;
+}
+
+.notice-panel {
+  position: relative;
+  width: min(34rem, 86vw);
+  padding: 2.25rem 2.5rem 1.75rem;
+  background: var(--bg-primary);
+  border: 3px solid var(--accent-yellow);
+  box-shadow: 12px 12px 0 var(--red-pop);
+  transform: skewX(-4deg);
+}
+
+/* Undo the skew for the contents, so the text sits straight. */
+.notice-panel > * {
+  transform: skewX(4deg);
+}
+
+.notice-label {
+  display: inline-block;
+  font-size: 0.9rem;
+  letter-spacing: 0.4em;
+  color: var(--bg-primary);
+  background: var(--red-pop);
+  padding: 2px 14px;
+  margin-bottom: 0.75rem;
+}
+
+.notice-title {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+  font-weight: normal;
+  line-height: 0.9;
+  color: var(--accent-yellow);
+  letter-spacing: 0.03em;
+  margin-bottom: 1rem;
+}
+
+.notice-msg {
+  font-family: "Barlow Condensed", sans-serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.notice-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.notice-btn {
+  font: inherit;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--text-primary);
+  background: transparent;
+  border: 2px solid var(--accent-yellow);
+  padding: 0.35rem 1.1rem;
+  text-decoration: none;
+  cursor: pointer;
+  /* Focus is always on the highlighted option, which shows it. */
+  outline: none;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.notice-btn.is-selected {
+  background: var(--accent-yellow);
+  color: var(--bg-primary);
+  transform: translateX(0.75rem) skewX(4deg);
+}
+
+.notice-btn.is-selected::after {
+  content: " ◀";
+  color: var(--red-pop);
+}
+
+.notice-controls {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+}
+
+.notice-controls > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
 /* ─── HERO ──────────────────────────────────────────────────── */
 
 #hero {

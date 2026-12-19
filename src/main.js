@@ -3,6 +3,7 @@ import "./screenguard.js";
 import { initNavigation } from "./navigation.js";
 import { initAnimations } from "./animations.js";
 import { setIsTransitioning } from "./transitions.js";
+import { showArchiveNotice } from "./archiveNotice.js";
 import selectedSrc from "./assets/selected.mp3";
 
 let onStartScreen = true;
@@ -25,6 +26,10 @@ function dismissStart() {
   document.removeEventListener("keydown", dismissStart);
   document.removeEventListener("click", dismissStart);
 
+  showArchiveNotice({ onContinue: enterSite });
+}
+
+function enterSite() {
   gsap.to("#start-screen", {
     opacity: 0,
     duration: 0.8,
